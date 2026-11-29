@@ -33,7 +33,7 @@ winning customers back · follow-up of every customer · invoicing done and the 
 social media prepared and scheduled · WhatsApp answered at once, any hour · a panel of how every customer is.
 Offer ladder: free business review (30 min + three fixes in writing within 48 h) → «Puesta en orden» (closed
 price and deadline, paid by milestones) → «A tu lado» (monthly fee, no lock-in). Contact: WhatsApp
-+34 624 66 49 07 (answered by Lía, the assistant) and hola@padron-ia.es.
++34 664 40 13 28 (answered by Jesús) and hola@padron-ia.es.
 
 ## Capabilities and Constraints
 
