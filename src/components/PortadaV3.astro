@@ -177,7 +177,7 @@ const preguntas = [
         <ul>
           <li>Sin permanencia</li>
           <li>Tus datos, siempre tuyos</li>
-          <li>Una persona te responde en el día</li>
+          <li>Dudas resueltas en el día</li>
         </ul>
         <span class="v3-pulso" data-pulso={PULSO}><i></i><span data-pulso-texto>{pulso ? `Ahora mismo, ${pulso.vivos} de ${pulso.total} sistemas nuestros respondiendo` : "Comprobando los sistemas…"}</span></span>
       </div>
@@ -187,8 +187,8 @@ const preguntas = [
       <div class="w-wrap w-pila" style="gap:2.5rem">
         <div class="w-pila w-pila--peq">
           <p class="w-rotulo">Lo que cambia</p>
-          <h2 class="w-h2" data-aparece>Lo que hoy haces tú,<br />pasa solo.</h2>
-          <p class="w-sub" data-aparece data-retardo="1">Y lo que necesita a una persona, te llega avisado y con todo delante.</p>
+          <h2 class="w-h2" data-aparece>Citas, facturas y avisos<br />que salen sin ti</h2>
+          <p class="w-sub" data-aparece data-retardo="1">Tú solo miras lo que se sale de lo normal: un cobro que no llega, una clienta que no vuelve.</p>
         </div>
         <div class="v3-demos">
           <article class="v3-demo" data-demo data-aparece>
@@ -201,7 +201,7 @@ const preguntas = [
                 </div>
               ))}
             </div>
-            <div class="w-pila w-pila--peq"><h3 class="w-h3">Lo que se repite</h3><p class="w-p">Recordatorios, facturas y avisos salen a su hora. Tú solo miras lo que se sale de lo normal.</p></div>
+            <div class="w-pila w-pila--peq"><h3 class="w-h3">Recordatorios y facturas, a su hora</h3><p class="w-p">El recordatorio de la cita, la factura y el aviso del presupuesto pendiente salen solos. No tienes que acordarte.</p></div>
           </article>
 
           <article class="v3-demo" data-demo data-aparece data-retardo="1">
@@ -218,7 +218,7 @@ const preguntas = [
               <div class="w-burbuja" data-paso="2">¡Sí! ¿El jueves por la tarde?</div>
               <div class="v3-total" data-paso="3"><span>Cita apuntada</span><span class="v3-chip v3-chip--ok">Jueves 17:00</span></div>
             </div>
-            <div class="w-pila w-pila--peq"><h3 class="w-h3">Los clientes que se enfrían</h3><p class="w-p">Sabes quién lleva más de lo normal sin venir, y el mensaje sale desde tu número.</p></div>
+            <div class="w-pila w-pila--peq"><h3 class="w-h3">Sabes quién ha dejado de venir</h3><p class="w-p">Si una clienta viene cada 5 semanas y lleva 7, te avisa y le deja el mensaje preparado. Sale desde tu WhatsApp.</p></div>
           </article>
 
           <article class="v3-demo" data-demo data-aparece data-retardo="2">
@@ -229,7 +229,7 @@ const preguntas = [
               <div class="v3-linea"><span>Libros de IVA</span><span class="v3-chip v3-chip--ok" data-paso="3">Formato Hacienda</span></div>
               <div class="v3-total" data-paso="4"><span>Para tu gestoría</span><span class="v3-chip v3-chip--ok">Enviado ✓</span></div>
             </div>
-            <div class="w-pila w-pila--peq"><h3 class="w-h3">El trimestre</h3><p class="w-p">Llega ordenado a tu gestoría. La tuya, la que ya tienes.</p></div>
+            <div class="w-pila w-pila--peq"><h3 class="w-h3">El trimestre, enviado a tu gestoría</h3><p class="w-p">Libro de IVA en el formato de Hacienda, con las facturas y los tickets ordenados. Lo recibe la gestoría que ya tienes; ella presenta.</p></div>
           </article>
         </div>
         <a href="/prueba/web/que-incluye/" style="font-weight:600">Ver todo lo que incluye →</a>
@@ -240,7 +240,7 @@ const preguntas = [
       <div class="w-wrap w-pila">
         <div class="w-pila w-pila--peq">
           <p class="w-rotulo">Sectores</p>
-          <h2 class="w-h2" data-aparece>Montado para lo tuyo</h2>
+          <h2 class="w-h2" data-aparece>Elige tu oficio y mira cómo queda</h2>
         </div>
         <div class="w-g2">
           {sectores.map((s, i) => (
@@ -263,8 +263,8 @@ const preguntas = [
       <div class="w-wrap w-pila" style="gap:2.5rem">
         <div class="w-pila w-pila--peq">
           <p class="w-rotulo">Ya está funcionando</p>
-          <h2 class="w-h2" data-aparece>Negocios que ya trabajan así</h2>
-          <p class="w-sub" data-aparece data-retardo="1">Lo que montamos en cada uno, tal cual está hoy en marcha.</p>
+          <h2 class="w-h2" data-aparece>Tres negocios donde ya está en marcha</h2>
+          <p class="w-sub" data-aparece data-retardo="1">Qué montamos en cada uno y qué usan hoy.</p>
         </div>
         <div class="v3-casos">
           {casos.map((c, i) => (
@@ -286,9 +286,9 @@ const preguntas = [
     <section class="w-seccion" id="trabajos">
       <div class="w-wrap w-pila" style="gap:2.5rem">
         <div class="w-pila w-pila--peq">
-          <p class="w-rotulo">Publicado</p>
-          <h2 class="w-h2" data-aparece>Míralo tú mismo</h2>
-          <p class="w-sub" data-aparece data-retardo="1">Webs y herramientas que hemos hecho y que están abiertas hoy. Pasa por encima para recorrerlas, o entra.</p>
+          <p class="w-rotulo">Trabajos publicados</p>
+          <h2 class="w-h2" data-aparece>Webs y herramientas que hemos publicado</h2>
+          <p class="w-sub" data-aparece data-retardo="1">Están abiertas hoy. Pasa por encima para recorrerlas, o ábrelas.</p>
         </div>
         <div class="v3-trabajos">
           {trabajos.map((w, i) => (
@@ -306,13 +306,13 @@ const preguntas = [
       <div class="w-wrap w-pila" style="gap:3rem">
         <div class="w-pila w-pila--peq">
           <p class="w-rotulo">Cómo funciona</p>
-          <h2 class="w-h2" data-aparece>Tres pasos, y nos quedamos</h2>
+          <h2 class="w-h2" data-aparece>Cómo empezamos y qué pasa después</h2>
         </div>
         <div class="v3-pasos" data-pasos>
           <div class="v3-pasos__raya" aria-hidden="true"><i data-pasos-raya></i></div>
-          <div class="v3-paso" data-aparece><span>01</span><h3 class="w-h3">Revisamos tu caso</h3><p class="w-p">Hablamos 30 minutos y te decimos por escrito qué arreglaríamos primero.</p></div>
-          <div class="v3-paso" data-aparece data-retardo="1"><span>02</span><h3 class="w-h3">Te lo montamos</h3><p class="w-p">Con tus datos, tus precios y tu forma de trabajar. Plazo y precio cerrados antes de empezar.</p></div>
-          <div class="v3-paso" data-aparece data-retardo="2"><span>03</span><h3 class="w-h3">Nos quedamos</h3><p class="w-p">Lo vigilamos, lo mejoramos y te respondemos. Cuota mensual, sin permanencia.</p></div>
+          <div class="v3-paso" data-aparece><span>01</span><h3 class="w-h3">Revisamos tu caso</h3><p class="w-p">Una llamada de 30 minutos. Después te mandamos por escrito qué arreglaríamos primero y cuánto cuesta.</p></div>
+          <div class="v3-paso" data-aparece data-retardo="1"><span>02</span><h3 class="w-h3">Te lo dejamos montado</h3><p class="w-p">Con tus clientes, tus precios y tu forma de trabajar. Plazo y precio cerrados antes de empezar, y te enseñamos a usarlo con tu trabajo de verdad.</p></div>
+          <div class="v3-paso" data-aparece data-retardo="2"><span>03</span><h3 class="w-h3">Seguimos contigo cada mes</h3><p class="w-p">Dudas resueltas en el día, cambios cuando cambian tus programas y una revisión al mes de qué usas y qué no. Cuota mensual, sin permanencia.</p></div>
         </div>
         <a href="/prueba/web/como-funciona/" style="font-weight:600">Ver cómo funciona, paso a paso →</a>
       </div>
@@ -343,7 +343,7 @@ const preguntas = [
     <section class="w-seccion w-oscura v3-cierre">
       <div class="w-wrap w-pila">
         <h2 class="w-h2" data-aparece>¿Lo vemos con<br /><span class="w-acento">tu negocio?</span></h2>
-        <p class="w-sub" data-aparece data-retardo="1">Cuéntanos tu caso. Si encaja, hablamos 30 minutos y te decimos qué arreglaríamos primero.</p>
+        <p class="w-sub" data-aparece data-retardo="1">Cuéntanos tu caso por WhatsApp. Si encaja, hablamos 30 minutos y te mandamos por escrito qué arreglaríamos primero y cuánto cuesta.</p>
         <div class="w-accion" data-aparece data-retardo="2">
           <a class="w-boton" href={WA}>Solicita la revisión de tu caso</a>
           <p class="w-nota" style="text-align:center">{NOTA}</p>
