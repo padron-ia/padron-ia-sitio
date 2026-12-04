@@ -1,0 +1,463 @@
+---
+// Home, third round: one page, three directions for the first screen (prop `d`). Routes /prueba/v3/a|b|c, noindex.
+// The cases describe work that is running; the quotes are EXAMPLES, labelled on screen, until real ones are recorded.
+import PruebaWeb from "../layouts/PruebaWeb.astro";
+import PanelClientes from "./PanelClientes.astro";
+import "../pages/prueba/v3/_v3.css";
+
+interface Props { d: "a" | "b" | "c" }
+const { d } = Astro.props;
+
+const WA = "https://wa.me/34664401328?text=Hola%2C%20quiero%20que%20revisemos%20mi%20caso";
+const NOTA = "Te contesto yo, Jesús, por WhatsApp. Si encaja, te propongo una llamada. Sin compromiso.";
+
+// Live pulse: same endpoint as PanelVivo. Painted at build time and refreshed in the browser; no figure is invented.
+const PULSO = "https://recados-sandy.vercel.app/api/panel";
+let pulso: { vivos: number; total: number } | null = null;
+try {
+  const r = await fetch(PULSO, { signal: AbortSignal.timeout(8000) });
+  if (r.ok) pulso = (await r.json()).resumen;
+} catch { /* the pill then says it is checking */ }
+
+const direcciones = [
+  { id: "a", t: "A", n: "Del lío al orden" },
+  { id: "b", t: "B", n: "El panel, en marcha" },
+  { id: "c", t: "C", n: "La frase que se arregla" },
+];
+
+// Hero A: loose notes that fall into their column. Offsets are fixed (no randomness) so the build is stable.
+const mesa = [
+  { t: "Clientes", notas: [["Marta, hace 7 semanas", "No sé si ha vuelto", "Avisada"], ["Lucía", "Preguntó por un bono", "En su ficha"], ["Inés", "¿Cuándo vino?", "Hace 9 semanas"]] },
+  { t: "Citas", notas: [["Jueves 17:00, Sara", "Apuntada en un papel", "Recordada"], ["Martes 10:00, Ana", "Me lo dijo por WhatsApp", "En la agenda"], ["Sábado, hueco libre", "Nadie lo sabe", "Ofrecido"]] },
+  { t: "Presupuestos", notas: [["Reforma del baño", "Enviado, sin respuesta", "Recordado al día 3"], ["Cocina, 2ª versión", "¿Lo ha visto?", "Visto ayer"], ["Instalación", "Por hacer", "Listo para enviar"]] },
+  { t: "Facturas", notas: [["Factura 1042", "Sin cobrar", "Reclamada"], ["Tickets de marzo", "En una caja", "Con su ticket"], ["3.er trimestre", "Me pilla siempre", "En tu gestoría"]] },
+];
+const desorden = [[-46, 38, -9], [58, -22, 7], [-18, 64, 5], [72, 30, -6], [-64, -14, 10], [22, 52, -4], [-36, -30, 6], [48, 60, -11], [-70, 22, 3], [30, -36, 9], [-12, 44, -7], [64, 8, 5]];
+
+const cambios = [
+  ["«Hay clientes que dejan de venir y ni me entero.»", "Marta lleva 7 semanas sin venir: ", "ya tiene su mensaje."],
+  ["«Mandé el presupuesto y no sé si lo ha visto.»", "El presupuesto se recuerda solo ", "al tercer día."],
+  ["«Contesto WhatsApps hasta en la cena.»", "La cita se confirma sola. ", "Tú cenas."],
+  ["«El trimestre siempre me pilla.»", "El trimestre llega ordenado ", "a tu gestoría."],
+];
+
+const icono = (p: string) => `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#5A67E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const sectores = [
+  { t: "Peluquería y estética", p: "Que tus clientas vuelvan, y que no pagues comisión por las que ya son tuyas.", href: "/prueba/web/peluqueria/", i: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/>' },
+  { t: "Consulta de salud", p: "Fisio, psicología, nutrición. Que nadie deje el tratamiento a medias sin que te enteres.", href: "/prueba/web/consulta/", i: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>' },
+  { t: "Oficios", p: "Reformas, electricistas, fontaneros, instaladores. Que ningún presupuesto se quede sin respuesta.", href: "/prueba/web/oficios/", i: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>' },
+  { t: "Taller y lavadero", p: "Cada coche con su ficha, su cita y el aviso de la ITV o la revisión.", href: "/prueba/web/vehiculo/", i: '<path d="M5 17h14M6 17l1.5-6h9L18 17M7 17v3M17 17v3"/><circle cx="8" cy="14.5" r=".6"/><circle cx="16" cy="14.5" r=".6"/>' },
+];
+
+const casos = [
+  { tipo: "Fundación con varias sedes", t: "Toda la gestión en una sola aplicación",
+    hecho: ["Agenda, fichas y mensajes del equipo", "Cada puesto ve lo que le toca", "Avisos y tareas que no dependen de la memoria de nadie"],
+    cita: "Antes cada sede lo llevaba a su manera. Ahora abrimos lo mismo todos y sabemos qué toca hoy.", quien: "Coordinación de sedes" },
+  { tipo: "Despacho de abogados", t: "Clientes, casos y documentos en un sitio",
+    hecho: ["Una sola ficha por cliente y por asunto", "Vencimientos avisados antes de que venzan", "Lo que entra por correo, ordenado en su caso"],
+    cita: "Buscar un papel me costaba media mañana. Ahora está en la ficha del asunto.", quien: "Socia del despacho" },
+  { tipo: "Apartamentos rurales", t: "Reservas directas y un panel propio",
+    hecho: ["Web propia con reserva directa", "Un panel para llevar todas las reservas", "Sin depender de un portal para cada huésped"],
+    cita: "Dejé de mirar tres calendarios. Miro uno, y es mío.", quien: "Propietario" },
+];
+
+// Published work: live sites, captured on 4-dic-2026 (public/prueba/v3/trabajos/).
+const trabajos = [
+  { id: "tio-jose-maria", tipo: "Alojamiento rural", t: "Apartamentos Tío José María", url: "https://tiojosemaria.com/", ver: "tiojosemaria.com" },
+  { id: "la-muralla", tipo: "Web de agencia", t: "La Muralla Project", url: "https://lamurallaproject.es/", ver: "lamurallaproject.es" },
+  { id: "calculadora", tipo: "Herramienta para un dietista", t: "Calculadora de recomposición corporal", url: "https://calculadora-bodyhacking.vercel.app/", ver: "calculadora-bodyhacking.vercel.app" },
+  { id: "hinojares", tipo: "Web de las fiestas de un pueblo", t: "Feria y Fiestas de Hinojares", url: "https://fiestas-hinojares.vercel.app/", ver: "fiestas-hinojares.vercel.app" },
+];
+
+const preguntas = [
+  ["¿Tengo que saber de tecnología?", "No. Te lo dejamos montado y te enseñamos con tu trabajo de verdad, no con un curso."],
+  ["¿Tengo que cambiar de gestoría?", "No. Cada trimestre le mandamos a la tuya todo ordenado."],
+  ["¿Puedo seguir con el programa que uso?", "Lo vemos en la revisión. A veces conviene quedarse con lo que ya tienes y ordenarlo alrededor."],
+  ["¿Qué pasa con mis datos?", "Son tuyos. Si te vas, te los llevas."],
+  ["¿Cuánto cuesta?", "Depende de lo que haya que montar en tu negocio. Te lo decimos después de revisar tu caso, por escrito y sin compromiso."],
+  ["¿Hay permanencia?", "No."],
+];
+---
+
+<PruebaWeb
+  titulo={`Padrón IA · Tu negocio, en orden (portada ${d.toUpperCase()})`}
+  descripcion="Tus clientes, tus citas, tus presupuestos y tus facturas en un solo sitio, montado para tu sector. Con un asistente y una persona que te responde en el día."
+  pagina="portada"
+  wa={WA}
+>
+  <div class={`v3 v3--${d}`}>
+    {d === "a" && (
+      <section class="w-seccion w-oscura v3-heroA">
+        <div class="w-wrap">
+          <div class="v3-heroA__texto">
+            <p class="w-rotulo" data-aparece>Para autónomos y empresas pequeñas</p>
+            <h1 class="w-h1" data-aparece data-retardo="1">Tu negocio,<br /><span class="w-acento">en orden.</span></h1>
+            <p class="w-sub" data-aparece data-retardo="2">Tus clientes, tus citas, tus presupuestos y tus facturas en un solo sitio, montado para tu sector. Con un asistente que lo lleva contigo y una persona que te responde en el día.</p>
+            <div class="w-accion" data-aparece data-retardo="3">
+              <a class="w-boton" href={WA} data-hero-boton>Solicita la revisión de tu caso</a>
+              <p class="w-nota">{NOTA}</p>
+            </div>
+          </div>
+          <div class="v3-mesa" data-mesa data-aparece data-retardo="4">
+            <div class="v3-mesa__barra">
+              <span class="w-etiqueta" data-mesa-rotulo>Ejemplo · lo que hoy llevas en la cabeza</span>
+              <button type="button" class="v3-mesa__otra" data-mesa-otra>Ver otra vez</button>
+            </div>
+            <div class="v3-mesa__cols">
+              {mesa.map((c, ci) => (
+                <div class="v3-mesa__col">
+                  <span class="v3-mesa__titulo" data-mesa-titulo>{c.t}</span>
+                  {c.notas.map(([t, antes, sello], ni) => {
+                    const [x, y, r] = desorden[ci * 3 + ni];
+                    return (
+                      <div class="v3-nota" data-nota data-x={x} data-y={y} data-r={r}>
+                        <span>{t}</span>
+                        <small data-nota-antes data-sale>{antes}</small>
+                        <span class="v3-sello" data-nota-sello>{sello}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
+
+    {d === "b" && (
+      <section class="w-seccion v3-heroB">
+        <div class="w-wrap w-hero">
+          <div class="w-pila">
+            <p class="w-rotulo" data-aparece>Para autónomos y empresas pequeñas</p>
+            <h1 class="w-h1" data-aparece data-retardo="1">Tu negocio,<br /><span class="w-acento">en orden.</span></h1>
+            <p class="w-sub" data-aparece data-retardo="2">Tus clientes, tus citas, tus presupuestos y tus facturas en un solo sitio, montado para tu sector. Con un asistente que lo lleva contigo y una persona que te responde en el día.</p>
+            <div class="w-fila-botones" data-aparece data-retardo="3">
+              <a class="w-contorno" href="/prueba/web/autonomos/">Soy autónomo</a>
+              <a class="w-contorno" href="/prueba/web/empresas/">Tengo una empresa</a>
+            </div>
+            <div class="w-accion" data-aparece data-retardo="4">
+              <a class="w-boton" href={WA} data-hero-boton>Solicita la revisión de tu caso</a>
+              <p class="w-nota">{NOTA}</p>
+            </div>
+          </div>
+          <div class="v3-heroB__pila" data-aparece data-retardo="2"><PanelClientes modo="vivo" /></div>
+        </div>
+      </section>
+    )}
+
+    {d === "c" && (
+      <section class="w-seccion v3-heroC">
+        <div class="w-wrap">
+          <p class="w-rotulo" data-aparece>Para autónomos y empresas pequeñas</p>
+          <h1 class="w-h1" data-aparece data-retardo="1" style="margin-top:1.25rem">Tu negocio,<br /><span class="w-acento">en orden.</span></h1>
+          <div class="v3-heroC__fila">
+            <ul class="v3-cambios" data-cambios aria-label="Lo que dices hoy y lo que pasa cuando está en orden">
+              {cambios.map(([antes, ahora, fin]) => (
+                <li data-cambio>
+                  <span class="v3-antes" data-antes>{antes}<i data-raya></i></span>
+                  <span class="v3-ahora" data-ahora>{ahora}<b>{fin}</b></span>
+                </li>
+              ))}
+            </ul>
+            <div class="w-pila">
+              <p class="w-sub" data-aparece data-retardo="2">Tus clientes, tus citas, tus presupuestos y tus facturas en un solo sitio, montado para tu sector. Con un asistente que lo lleva contigo y una persona que te responde en el día.</p>
+              <div class="w-accion" data-aparece data-retardo="3">
+                <a class="w-boton" href={WA} data-hero-boton>Solicita la revisión de tu caso</a>
+                <p class="w-nota">{NOTA}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <div class="v3-franja">
+      <div class="w-wrap">
+        <ul>
+          <li>Sin permanencia</li>
+          <li>Tus datos, siempre tuyos</li>
+          <li>Una persona te responde en el día</li>
+        </ul>
+        <span class="v3-pulso" data-pulso={PULSO}><i></i><span data-pulso-texto>{pulso ? `Ahora mismo, ${pulso.vivos} de ${pulso.total} sistemas nuestros respondiendo` : "Comprobando los sistemas…"}</span></span>
+      </div>
+    </div>
+
+    <section class="w-seccion" id="solo">
+      <div class="w-wrap w-pila" style="gap:2.5rem">
+        <div class="w-pila w-pila--peq">
+          <p class="w-rotulo">Lo que cambia</p>
+          <h2 class="w-h2" data-aparece>Lo que hoy haces tú,<br />pasa solo.</h2>
+          <p class="w-sub" data-aparece data-retardo="1">Y lo que necesita a una persona, te llega avisado y con todo delante.</p>
+        </div>
+        <div class="v3-demos">
+          <article class="v3-demo" data-demo data-aparece>
+            <div class="v3-demo__pantalla" aria-hidden="true">
+              <span class="w-etiqueta">Ejemplo · tu lunes</span>
+              {["Recordar la cita", "Enviar la factura", "Avisar del presupuesto", "Apuntar el pago"].map((t, i) => (
+                <div class="v3-linea">
+                  <span><span class="v3-pila-cajas"><span class="v3-caja" data-sale={i + 1}></span><span class="v3-caja v3-caja--hecha" data-paso={i + 1}>✓</span></span>{t}</span>
+                  <span class="v3-chip v3-chip--ok" data-paso={i + 1}>Hecho solo</span>
+                </div>
+              ))}
+            </div>
+            <div class="w-pila w-pila--peq"><h3 class="w-h3">Lo que se repite</h3><p class="w-p">Recordatorios, facturas y avisos salen a su hora. Tú solo miras lo que se sale de lo normal.</p></div>
+          </article>
+
+          <article class="v3-demo" data-demo data-aparece data-retardo="1">
+            <div class="v3-demo__pantalla" aria-hidden="true">
+              <span class="w-etiqueta">Ejemplo · una clienta</span>
+              <div class="v3-linea">
+                <span><b>Marta</b></span>
+                <span class="v3-pila-chips">
+                  <span class="v3-chip v3-chip--ojo" data-sale="3">Hace 7 semanas</span>
+                  <span class="v3-chip v3-chip--ok" data-paso="3">Vuelve el jueves</span>
+                </span>
+              </div>
+              <div class="w-burbuja w-burbuja--mia" data-paso="1">Hola, Marta. Hace tiempo que no te vemos. ¿Te guardo hueco esta semana?</div>
+              <div class="w-burbuja" data-paso="2">¡Sí! ¿El jueves por la tarde?</div>
+              <div class="v3-total" data-paso="3"><span>Cita apuntada</span><span class="v3-chip v3-chip--ok">Jueves 17:00</span></div>
+            </div>
+            <div class="w-pila w-pila--peq"><h3 class="w-h3">Los clientes que se enfrían</h3><p class="w-p">Sabes quién lleva más de lo normal sin venir, y el mensaje sale desde tu número.</p></div>
+          </article>
+
+          <article class="v3-demo" data-demo data-aparece data-retardo="2">
+            <div class="v3-demo__pantalla" aria-hidden="true">
+              <span class="w-etiqueta">Ejemplo · 3.er trimestre</span>
+              <div class="v3-linea"><span>Facturas emitidas</span><span class="w-cifra-mono" data-cuenta="48" data-paso="1">48</span></div>
+              <div class="v3-linea"><span>Gastos con su ticket</span><span class="w-cifra-mono" data-cuenta="31" data-paso="2">31</span></div>
+              <div class="v3-linea"><span>Libros de IVA</span><span class="v3-chip v3-chip--ok" data-paso="3">Formato Hacienda</span></div>
+              <div class="v3-total" data-paso="4"><span>Para tu gestoría</span><span class="v3-chip v3-chip--ok">Enviado ✓</span></div>
+            </div>
+            <div class="w-pila w-pila--peq"><h3 class="w-h3">El trimestre</h3><p class="w-p">Llega ordenado a tu gestoría. La tuya, la que ya tienes.</p></div>
+          </article>
+        </div>
+        <a href="/prueba/web/que-incluye/" style="font-weight:600">Ver todo lo que incluye →</a>
+      </div>
+    </section>
+
+    <section class="w-seccion w-seccion--sin-arriba" id="sectores">
+      <div class="w-wrap w-pila">
+        <div class="w-pila w-pila--peq">
+          <p class="w-rotulo">Sectores</p>
+          <h2 class="w-h2" data-aparece>Montado para lo tuyo</h2>
+        </div>
+        <div class="w-g2">
+          {sectores.map((s, i) => (
+            <a class="w-tarjeta" href={s.href} data-aparece data-retardo={i}>
+              <Fragment set:html={icono(s.i)} />
+              <span class="w-h3">{s.t}</span>
+              <span class="w-p">{s.p}</span>
+              <span class="w-tarjeta__mas">Ver cómo queda →</span>
+            </a>
+          ))}
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;border-top:1px solid var(--linea);padding-top:1.5rem">
+          <span class="w-p">¿Otro negocio? Si tienes clientes que vuelven o haces presupuestos, también es para ti.</span>
+          <a class="w-contorno" href={WA}>Cuéntanos el tuyo</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="w-seccion w-oscura" id="casos">
+      <div class="w-wrap w-pila" style="gap:2.5rem">
+        <div class="w-pila w-pila--peq">
+          <p class="w-rotulo">Ya está funcionando</p>
+          <h2 class="w-h2" data-aparece>Negocios que ya trabajan así</h2>
+          <p class="w-sub" data-aparece data-retardo="1">Lo que montamos en cada uno, tal cual está hoy en marcha.</p>
+        </div>
+        <div class="v3-casos">
+          {casos.map((c, i) => (
+            <article class="v3-caso" data-aparece data-retardo={i}>
+              <span class="v3-caso__tipo">{c.tipo}</span>
+              <h3 class="w-h3">{c.t}</h3>
+              <ul>{c.hecho.map((h) => <li>{h}</li>)}</ul>
+              <div class="v3-cita">
+                <span class="v3-ejemplo">Frase de ejemplo · pendiente de grabar</span>
+                <p>«{c.cita}»</p>
+                <span class="w-nota">{c.quien}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="w-seccion" id="trabajos">
+      <div class="w-wrap w-pila" style="gap:2.5rem">
+        <div class="w-pila w-pila--peq">
+          <p class="w-rotulo">Publicado</p>
+          <h2 class="w-h2" data-aparece>Míralo tú mismo</h2>
+          <p class="w-sub" data-aparece data-retardo="1">Webs y herramientas que hemos hecho y que están abiertas hoy. Pasa por encima para recorrerlas, o entra.</p>
+        </div>
+        <div class="v3-trabajos">
+          {trabajos.map((w, i) => (
+            <a class="v3-trabajo" href={w.url} target="_blank" rel="noopener" data-aparece data-retardo={i % 2} data-trabajo>
+              <span class="v3-trabajo__barra" aria-hidden="true"><i></i><i></i><i></i><span>{w.ver}</span></span>
+              <span class="v3-trabajo__vista"><img src={`/prueba/v3/trabajos/${w.id}.jpg`} alt={`Captura de la web ${w.t}`} width="960" height="2400" loading="lazy" decoding="async" /></span>
+              <span class="v3-trabajo__pie"><span><small>{w.tipo}</small><b>{w.t}</b></span><span class="v3-trabajo__ver">Abrir ↗</span></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="w-seccion w-seccion--sin-arriba" id="como">
+      <div class="w-wrap w-pila" style="gap:3rem">
+        <div class="w-pila w-pila--peq">
+          <p class="w-rotulo">Cómo funciona</p>
+          <h2 class="w-h2" data-aparece>Tres pasos, y nos quedamos</h2>
+        </div>
+        <div class="v3-pasos" data-pasos>
+          <div class="v3-pasos__raya" aria-hidden="true"><i data-pasos-raya></i></div>
+          <div class="v3-paso" data-aparece><span>01</span><h3 class="w-h3">Revisamos tu caso</h3><p class="w-p">Hablamos 30 minutos y te decimos por escrito qué arreglaríamos primero.</p></div>
+          <div class="v3-paso" data-aparece data-retardo="1"><span>02</span><h3 class="w-h3">Te lo montamos</h3><p class="w-p">Con tus datos, tus precios y tu forma de trabajar. Plazo y precio cerrados antes de empezar.</p></div>
+          <div class="v3-paso" data-aparece data-retardo="2"><span>03</span><h3 class="w-h3">Nos quedamos</h3><p class="w-p">Lo vigilamos, lo mejoramos y te respondemos. Cuota mensual, sin permanencia.</p></div>
+        </div>
+        <a href="/prueba/web/como-funciona/" style="font-weight:600">Ver cómo funciona, paso a paso →</a>
+      </div>
+    </section>
+
+    <section class="w-seccion w-seccion--sin-arriba" id="quien">
+      <div class="w-wrap v3-quien">
+        <div class="v3-foto" data-aparece><b>Foto de Jesús</b><span>Hueco reservado, 4 × 5</span></div>
+        <div class="w-pila">
+          <p class="w-rotulo">Quién está detrás</p>
+          <h2 class="w-h2" data-aparece>Jesús Martínez Padrón</h2>
+          <p class="w-sub" data-aparece data-retardo="1">Lo monto yo y lo sigo yo. Si me escribes, te contesto yo. Lo que te dejo funcionando es lo mismo que mantengo cada día en otros negocios.</p>
+          <p class="w-p" data-aparece data-retardo="2">No te voy a prometer que nada te cambia la vida en 24 horas. Primero miro dónde se te va el tiempo; después, qué merece la pena arreglar. Y si no te hace falta, te lo digo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="w-seccion w-seccion--sin-arriba" id="preguntas">
+      <div class="w-wrap w-estrecho w-pila w-pila--peq w-preguntas">
+        <p class="w-rotulo">Preguntas</p>
+        {preguntas.map(([q, a]) => (
+          <details><summary>{q}</summary><p>{a}</p></details>
+        ))}
+        <a href="/prueba/web/preguntas/" style="font-weight:600;margin-top:.75rem">Ver todas las preguntas →</a>
+      </div>
+    </section>
+
+    <section class="w-seccion w-oscura v3-cierre">
+      <div class="w-wrap w-pila">
+        <h2 class="w-h2" data-aparece>¿Lo vemos con<br /><span class="w-acento">tu negocio?</span></h2>
+        <p class="w-sub" data-aparece data-retardo="1">Cuéntanos tu caso. Si encaja, hablamos 30 minutos y te decimos qué arreglaríamos primero.</p>
+        <div class="w-accion" data-aparece data-retardo="2">
+          <a class="w-boton" href={WA}>Solicita la revisión de tu caso</a>
+          <p class="w-nota" style="text-align:center">{NOTA}</p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="v3-dir" aria-label="Direcciones de portada">
+      <span>Portada</span>
+      {direcciones.map((x) => <a href={`/prueba/v3/${x.id}/`} aria-current={x.id === d ? "page" : undefined} title={x.n}>{x.t}</a>)}
+    </nav>
+  </div>
+</PruebaWeb>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  import { Draggable } from "gsap/Draggable";
+
+  // Pointer light: cards read the pointer position (CSS paints it on hover).
+  document.querySelectorAll<HTMLElement>(".v3 .w-tarjeta, .v3-demo, .v3-caso, .v3-trabajo").forEach((el) => {
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+  });
+
+  // Live pulse: the figure of the moment.
+  const pulso = document.querySelector<HTMLElement>("[data-pulso]");
+  if (pulso) {
+    fetch(pulso.dataset.pulso!, { signal: AbortSignal.timeout(8000) })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.resumen) pulso.querySelector("[data-pulso-texto]")!.textContent = `Ahora mismo, ${d.resumen.vivos} de ${d.resumen.total} sistemas nuestros respondiendo`;
+      })
+      .catch(() => {});
+  }
+
+  // Without motion every piece keeps its final state from the HTML.
+  if (document.documentElement.classList.contains("anim")) {
+    gsap.registerPlugin(ScrollTrigger);
+    const EASE = "expo.out";
+
+    // Hero A: the notes start scattered and fall into their column; then each one gets its stamp.
+    const mesa = document.querySelector<HTMLElement>("[data-mesa]");
+    if (mesa) {
+      const notas = gsap.utils.toArray<HTMLElement>("[data-nota]", mesa);
+      const k = matchMedia("(max-width: 860px)").matches ? 0.45 : 1;
+      const tl = gsap.timeline({ paused: true, delay: 0.9 });
+      tl.set(notas, { x: (i, el) => Number(el.dataset.x) * k * 1.6, y: (i, el) => Number(el.dataset.y) * k, rotation: (i, el) => Number(el.dataset.r) })
+        .set(mesa.querySelectorAll("[data-mesa-titulo]"), { autoAlpha: 0 })
+        .set(mesa.querySelectorAll("[data-nota-sello]"), { autoAlpha: 0, scale: 0.8 })
+        .set(mesa.querySelectorAll("[data-nota-antes]"), { autoAlpha: 1, display: "block" })
+        .to({}, { duration: 1.1 })
+        .to(mesa.querySelectorAll("[data-mesa-titulo]"), { autoAlpha: 1, duration: 0.5, stagger: 0.08 })
+        .to(notas, { x: 0, y: 0, rotation: 0, duration: 1.1, ease: EASE, stagger: 0.06 }, "<0.1")
+        .to(mesa.querySelectorAll("[data-nota-antes]"), { autoAlpha: 0, duration: 0.25, stagger: 0.05 }, ">-0.2")
+        .set(mesa.querySelectorAll("[data-nota-antes]"), { display: "none" })
+        .to(mesa.querySelectorAll("[data-nota-sello]"), { autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(2)", stagger: 0.07 });
+      // Once in order, any note can be pulled away with a mouse: it springs back to its place.
+      tl.eventCallback("onComplete", () => {
+        if (!matchMedia("(hover: hover) and (pointer: fine)").matches || notas[0].dataset.suelta) return;
+        gsap.registerPlugin(Draggable);
+        const rotulo = mesa.querySelector("[data-mesa-rotulo]");
+        if (rotulo) rotulo.textContent = "Ejemplo · prueba a mover una nota: vuelve a su sitio";
+        notas.forEach((n) => (n.dataset.suelta = "1"));
+        Draggable.create(notas, {
+          onPress() { gsap.to(this.target, { rotation: 3, scale: 1.04, duration: 0.2 }); },
+          onRelease() { gsap.to(this.target, { x: 0, y: 0, rotation: 0, scale: 1, duration: 0.9, ease: "elastic.out(1, 0.6)" }); },
+        });
+      });
+      tl.play();
+      mesa.querySelector("[data-mesa-otra]")?.addEventListener("click", () => tl.restart(false));
+    }
+
+    // Hero C: each complaint is struck through and its fix appears.
+    const cambios = gsap.utils.toArray<HTMLElement>("[data-cambio]");
+    if (cambios.length) {
+      const tl = gsap.timeline({ delay: 0.7 });
+      gsap.set("[data-raya]", { scaleX: 0 });
+      gsap.set("[data-ahora]", { autoAlpha: 0, y: 10 });
+      cambios.forEach((li) => {
+        tl.to(li.querySelector("[data-raya]"), { scaleX: 1, duration: 0.45, ease: "power2.inOut" }, ">0.35")
+          .to(li.querySelector("[data-ahora]"), { autoAlpha: 1, y: 0, duration: 0.6, ease: EASE }, ">-0.1");
+      });
+    }
+
+    // Demos: steps appear in order, figures count up, then the loop rests and starts again. Only while on screen.
+    gsap.utils.toArray<HTMLElement>("[data-demo]").forEach((demo) => {
+      const pasos = [...new Set(gsap.utils.toArray<HTMLElement>("[data-paso]", demo).map((e) => Number(e.dataset.paso)))].sort((a, b) => a - b);
+      const tl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 3.2, delay: 0.3 });
+      tl.set(demo.querySelectorAll("[data-paso]"), { autoAlpha: 0, y: 6 }).set(demo.querySelectorAll("[data-sale]"), { autoAlpha: 1 });
+      pasos.forEach((n) => {
+        const entran = demo.querySelectorAll<HTMLElement>(`[data-paso="${n}"]`);
+        tl.to(demo.querySelectorAll(`[data-sale="${n}"]`), { autoAlpha: 0, duration: 0.2 }, ">0.55")
+          .to(entran, { autoAlpha: 1, y: 0, duration: 0.45, ease: EASE }, "<");
+        entran.forEach((el) => {
+          if (!el.dataset.cuenta) return;
+          const fin = Number(el.dataset.cuenta), o = { v: 0 };
+          tl.fromTo(o, { v: 0 }, { v: fin, duration: 0.9, ease: "power1.out", onUpdate: () => { el.textContent = String(Math.round(o.v)); } }, "<");
+        });
+      });
+      ScrollTrigger.create({ trigger: demo, start: "top 80%", end: "bottom top", onEnter: () => tl.play(), onEnterBack: () => tl.play(), onLeave: () => tl.pause(), onLeaveBack: () => tl.pause() });
+    });
+
+    // Steps: the line draws itself as the section scrolls by.
+    const raya = document.querySelector<HTMLElement>("[data-pasos-raya]");
+    if (raya) {
+      const vertical = matchMedia("(max-width: 860px)").matches;
+      gsap.fromTo(raya, vertical ? { scaleY: 0 } : { scaleX: 0 }, {
+        ...(vertical ? { scaleY: 1 } : { scaleX: 1 }), ease: "none",
+        scrollTrigger: { trigger: "[data-pasos]", start: "top 80%", end: "bottom 60%", scrub: 0.6 },
+      });
+    }
+  }
+</script>
