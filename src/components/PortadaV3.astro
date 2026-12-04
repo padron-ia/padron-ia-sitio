@@ -9,7 +9,7 @@ interface Props { d: "a" | "b" | "c" }
 const { d } = Astro.props;
 
 const WA = "https://wa.me/34664401328?text=Hola%2C%20quiero%20que%20revisemos%20mi%20caso";
-const NOTA = "Te contesto yo, Jesús, por WhatsApp. Si encaja, te propongo una llamada. Sin compromiso.";
+const NOTA = "Te respondemos por WhatsApp en el día. Si encaja, hablamos 30 minutos. Sin compromiso.";
 
 // Live pulse: same endpoint as PanelVivo. Painted at build time and refreshed in the browser; no figure is invented.
 const PULSO = "https://recados-sandy.vercel.app/api/panel";
@@ -41,7 +41,7 @@ const cambios = [
   ["«El trimestre siempre me pilla.»", "El trimestre llega ordenado ", "a tu gestoría."],
 ];
 
-const icono = (p: string) => `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#5A67E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const icono = (p: string) => `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C2381A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const sectores = [
   { t: "Peluquería y estética", p: "Que tus clientas vuelvan, y que no pagues comisión por las que ya son tuyas.", href: "/prueba/web/peluqueria/", i: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/>' },
   { t: "Consulta de salud", p: "Fisio, psicología, nutrición. Que nadie deje el tratamiento a medias sin que te enteres.", href: "/prueba/web/consulta/", i: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>' },
@@ -61,11 +61,12 @@ const casos = [
     cita: "Dejé de mirar tres calendarios. Miro uno, y es mío.", quien: "Propietario" },
 ];
 
-// Published work: live sites, captured on 4-dic-2026 (public/prueba/v3/trabajos/).
+// Work on show, captured on 4-dic-2026 (public/prueba/v3/trabajos/). The UAPO screen carries figures only, no names; it has no link.
 const trabajos = [
-  { id: "tio-jose-maria", tipo: "Alojamiento rural", t: "Apartamentos Tío José María", url: "https://tiojosemaria.com/", ver: "tiojosemaria.com" },
+  { id: "uapo-cifras", tipo: "Aplicación de gestión · Fundación UAPO, 4 sedes", t: "Las cifras de un acuerdo con un hospital, sin un solo nombre", url: "", ver: "aplicación interna", grande: true },
+  { id: "creadoras", tipo: "Web de un congreso universitario", t: "Creadoras en la escena musical española", url: "https://creadoras2027.org/", ver: "creadoras2027.org" },
+  { id: "tio-jose-maria", tipo: "Alojamiento rural con reserva directa", t: "Apartamentos Tío José María", url: "https://tiojosemaria.com/", ver: "tiojosemaria.com" },
   { id: "la-muralla", tipo: "Web de agencia", t: "La Muralla Project", url: "https://lamurallaproject.es/", ver: "lamurallaproject.es" },
-  { id: "calculadora", tipo: "Herramienta para un dietista", t: "Calculadora de recomposición corporal", url: "https://calculadora-bodyhacking.vercel.app/", ver: "calculadora-bodyhacking.vercel.app" },
   { id: "hinojares", tipo: "Web de las fiestas de un pueblo", t: "Feria y Fiestas de Hinojares", url: "https://fiestas-hinojares.vercel.app/", ver: "fiestas-hinojares.vercel.app" },
 ];
 
@@ -80,8 +81,8 @@ const preguntas = [
 ---
 
 <PruebaWeb
-  titulo={`Padrón IA · Tu negocio, en orden (portada ${d.toUpperCase()})`}
-  descripcion="Tus clientes, tus citas, tus presupuestos y tus facturas en un solo sitio, montado para tu sector. Con un asistente y una persona que te responde en el día."
+  titulo={`Padrón IA · Ni un cliente sin contestar, ni una factura sin cobrar (portada ${d.toUpperCase()})`}
+  descripcion="Montamos en tu negocio un sistema que contesta a quien te escribe, recuerda las citas, reclama los presupuestos y prepara el trimestre. Precio cerrado y sin permanencia."
   pagina="portada"
   wa={WA}
 >
@@ -91,8 +92,8 @@ const preguntas = [
         <div class="w-wrap">
           <div class="v3-heroA__texto">
             <p class="w-rotulo" data-aparece>Para autónomos y empresas pequeñas</p>
-            <h1 class="w-h1" data-aparece data-retardo="1">Tu negocio,<br /><span class="w-acento">en orden.</span></h1>
-            <p class="w-sub" data-aparece data-retardo="2">Tus clientes, tus citas, tus presupuestos y tus facturas en un solo sitio, montado para tu sector. Con un asistente que lo lleva contigo y una persona que te responde en el día.</p>
+            <h1 class="w-h1" data-aparece data-retardo="1">Ni un cliente sin contestar.<br /><span class="w-acento">Ni una factura sin cobrar.</span></h1>
+            <p class="w-sub" data-aparece data-retardo="2">Montamos en tu negocio un sistema que contesta a quien te escribe, recuerda las citas, reclama los presupuestos y prepara el trimestre. Tú atiendes a tus clientes; lo que se repite sale solo.</p>
             <div class="w-accion" data-aparece data-retardo="3">
               <a class="w-boton" href={WA} data-hero-boton>Solicita la revisión de tu caso</a>
               <p class="w-nota">{NOTA}</p>
@@ -130,8 +131,8 @@ const preguntas = [
         <div class="w-wrap w-hero">
           <div class="w-pila">
             <p class="w-rotulo" data-aparece>Para autónomos y empresas pequeñas</p>
-            <h1 class="w-h1" data-aparece data-retardo="1">Tu negocio,<br /><span class="w-acento">en orden.</span></h1>
-            <p class="w-sub" data-aparece data-retardo="2">Tus clientes, tus citas, tus presupuestos y tus facturas en un solo sitio, montado para tu sector. Con un asistente que lo lleva contigo y una persona que te responde en el día.</p>
+            <h1 class="w-h1" data-aparece data-retardo="1">Ni un cliente sin contestar.<br /><span class="w-acento">Ni una factura sin cobrar.</span></h1>
+            <p class="w-sub" data-aparece data-retardo="2">Montamos en tu negocio un sistema que contesta a quien te escribe, recuerda las citas, reclama los presupuestos y prepara el trimestre. Tú atiendes a tus clientes; lo que se repite sale solo.</p>
             <div class="w-fila-botones" data-aparece data-retardo="3">
               <a class="w-contorno" href="/prueba/web/autonomos/">Soy autónomo</a>
               <a class="w-contorno" href="/prueba/web/empresas/">Tengo una empresa</a>
@@ -150,7 +151,7 @@ const preguntas = [
       <section class="w-seccion v3-heroC">
         <div class="w-wrap">
           <p class="w-rotulo" data-aparece>Para autónomos y empresas pequeñas</p>
-          <h1 class="w-h1" data-aparece data-retardo="1" style="margin-top:1.25rem">Tu negocio,<br /><span class="w-acento">en orden.</span></h1>
+          <h1 class="w-h1" data-aparece data-retardo="1" style="margin-top:1.25rem">Ni un cliente sin contestar.<br /><span class="w-acento">Ni una factura sin cobrar.</span></h1>
           <div class="v3-heroC__fila">
             <ul class="v3-cambios" data-cambios aria-label="Lo que dices hoy y lo que pasa cuando está en orden">
               {cambios.map(([antes, ahora, fin]) => (
@@ -161,7 +162,7 @@ const preguntas = [
               ))}
             </ul>
             <div class="w-pila">
-              <p class="w-sub" data-aparece data-retardo="2">Tus clientes, tus citas, tus presupuestos y tus facturas en un solo sitio, montado para tu sector. Con un asistente que lo lleva contigo y una persona que te responde en el día.</p>
+              <p class="w-sub" data-aparece data-retardo="2">Montamos en tu negocio un sistema que contesta a quien te escribe, recuerda las citas, reclama los presupuestos y prepara el trimestre. Tú atiendes a tus clientes; lo que se repite sale solo.</p>
               <div class="w-accion" data-aparece data-retardo="3">
                 <a class="w-boton" href={WA} data-hero-boton>Solicita la revisión de tu caso</a>
                 <p class="w-nota">{NOTA}</p>
@@ -176,8 +177,8 @@ const preguntas = [
       <div class="w-wrap">
         <ul>
           <li>Sin permanencia</li>
+          <li>Precio cerrado por escrito</li>
           <li>Tus datos, siempre tuyos</li>
-          <li>Dudas resueltas en el día</li>
         </ul>
         <span class="v3-pulso" data-pulso={PULSO}><i></i><span data-pulso-texto>{pulso ? `Ahora mismo, ${pulso.vivos} de ${pulso.total} sistemas nuestros respondiendo` : "Comprobando los sistemas…"}</span></span>
       </div>
@@ -188,7 +189,7 @@ const preguntas = [
         <div class="w-pila w-pila--peq">
           <p class="w-rotulo">Lo que cambia</p>
           <h2 class="w-h2" data-aparece>Citas, facturas y avisos<br />que salen sin ti</h2>
-          <p class="w-sub" data-aparece data-retardo="1">Tú solo miras lo que se sale de lo normal: un cobro que no llega, una clienta que no vuelve.</p>
+          <p class="w-sub" data-aparece data-retardo="1">Lo que se repite cada semana deja de pasar por tus manos. A ti solo te llega lo que hay que decidir: un cobro que no entra, una clienta que no vuelve.</p>
         </div>
         <div class="v3-demos">
           <article class="v3-demo" data-demo data-aparece>
@@ -286,18 +287,22 @@ const preguntas = [
     <section class="w-seccion" id="trabajos">
       <div class="w-wrap w-pila" style="gap:2.5rem">
         <div class="w-pila w-pila--peq">
-          <p class="w-rotulo">Trabajos publicados</p>
-          <h2 class="w-h2" data-aparece>Webs y herramientas que hemos publicado</h2>
-          <p class="w-sub" data-aparece data-retardo="1">Están abiertas hoy. Pasa por encima para recorrerlas, o ábrelas.</p>
+          <p class="w-rotulo">Trabajos</p>
+          <h2 class="w-h2" data-aparece>Lo que hemos montado, a la vista</h2>
+          <p class="w-sub" data-aparece data-retardo="1">La aplicación con la que trabaja cada día una fundación con cuatro sedes, la web de un congreso de la Complutense y las reservas directas de unos apartamentos. Las webs están abiertas: entra.</p>
         </div>
         <div class="v3-trabajos">
-          {trabajos.map((w, i) => (
-            <a class="v3-trabajo" href={w.url} target="_blank" rel="noopener" data-aparece data-retardo={i % 2} data-trabajo>
-              <span class="v3-trabajo__barra" aria-hidden="true"><i></i><i></i><i></i><span>{w.ver}</span></span>
-              <span class="v3-trabajo__vista"><img src={`/prueba/v3/trabajos/${w.id}.jpg`} alt={`Captura de la web ${w.t}`} width="960" height="2400" loading="lazy" decoding="async" /></span>
-              <span class="v3-trabajo__pie"><span><small>{w.tipo}</small><b>{w.t}</b></span><span class="v3-trabajo__ver">Abrir ↗</span></span>
-            </a>
-          ))}
+          {trabajos.map((w, i) => {
+            const Caja = w.url ? "a" : "div";
+            const enlace = w.url ? { href: w.url, target: "_blank", rel: "noopener" } : {};
+            return (
+              <Caja class={`v3-trabajo${w.grande ? " v3-trabajo--grande" : ""}`} {...enlace} data-aparece data-retardo={i % 2} data-trabajo>
+                <span class="v3-trabajo__barra" aria-hidden="true"><i></i><i></i><i></i><span>{w.ver}</span></span>
+                <span class="v3-trabajo__vista"><img src={`/prueba/v3/trabajos/${w.id}.jpg`} alt={`Captura: ${w.t}`} loading="lazy" decoding="async" /></span>
+                <span class="v3-trabajo__pie"><span><small>{w.tipo}</small><b>{w.t}</b></span>{w.url ? <span class="v3-trabajo__ver">Abrir ↗</span> : <span class="v3-trabajo__ver">Pantalla real, datos de muestra</span>}</span>
+              </Caja>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -324,8 +329,8 @@ const preguntas = [
         <div class="w-pila">
           <p class="w-rotulo">Quién está detrás</p>
           <h2 class="w-h2" data-aparece>Jesús Martínez Padrón</h2>
-          <p class="w-sub" data-aparece data-retardo="1">Lo monto yo y lo sigo yo. Si me escribes, te contesto yo. Lo que te dejo funcionando es lo mismo que mantengo cada día en otros negocios.</p>
-          <p class="w-p" data-aparece data-retardo="2">No te voy a prometer que nada te cambia la vida en 24 horas. Primero miro dónde se te va el tiempo; después, qué merece la pena arreglar. Y si no te hace falta, te lo digo.</p>
+          <p class="w-sub" data-aparece data-retardo="1">Fundé Padrón IA para que un negocio pequeño trabaje con el mismo orden que uno grande. Lo que montamos en el tuyo ya funciona cada día en una fundación con cuatro sedes y en unos apartamentos rurales.</p>
+          <p class="w-p" data-aparece data-retardo="2">Empezamos por dónde se te van el tiempo y el dinero, no por la tecnología. Y si algo no te hace falta, te lo decimos antes de cobrarte.</p>
         </div>
       </div>
     </section>
@@ -342,8 +347,8 @@ const preguntas = [
 
     <section class="w-seccion w-oscura v3-cierre">
       <div class="w-wrap w-pila">
-        <h2 class="w-h2" data-aparece>¿Lo vemos con<br /><span class="w-acento">tu negocio?</span></h2>
-        <p class="w-sub" data-aparece data-retardo="1">Cuéntanos tu caso por WhatsApp. Si encaja, hablamos 30 minutos y te mandamos por escrito qué arreglaríamos primero y cuánto cuesta.</p>
+        <h2 class="w-h2" data-aparece>¿Dónde se te va<br /><span class="w-acento">el tiempo?</span></h2>
+        <p class="w-sub" data-aparece data-retardo="1">Cuéntanoslo por WhatsApp. Si encaja, hablamos 30 minutos y te mandamos por escrito qué arreglaríamos primero y cuánto cuesta. Y si no te merece la pena, también te lo decimos.</p>
         <div class="w-accion" data-aparece data-retardo="2">
           <a class="w-boton" href={WA}>Solicita la revisión de tu caso</a>
           <p class="w-nota" style="text-align:center">{NOTA}</p>

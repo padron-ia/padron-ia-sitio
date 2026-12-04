@@ -6,12 +6,12 @@
 .v3 .w-seccion { position: relative; }
 
 /* Palette for this round (4-dic-2026): the indigo and lavender pair reads as «made with AI». This one comes from
-   Granada: cypress green, paper, pomegranate red as the accent on light, clay on dark, ochre for what is in order.
+   Deep navy, paper, vermilion as the accent on light, clay on dark, ochre for what is in order.
    Scoped to these pages; the brand tokens in global.css are untouched until the direction is approved. */
 body:has(.v3) {
-  --ink: #14261F; --ink-2: #1B3229; --ink-line: #2E4A3E;
-  --lavender: #F2B48C; --iris: #A3311F; --bone: #F5F0E6; --pearl: #E2B04A;
-  --texto-suave: #4B5A52; --texto-tenue: #6C7A72; --sobre-oscuro-suave: #B5C3B9; --linea: #DED7C8;
+  --ink: #101A2C; --ink-2: #17233A; --ink-line: #2A3A57;
+  --lavender: #FF9E7D; --iris: #C2381A; --bone: #F6F1E7; --pearl: #E2B04A;
+  --texto-suave: #48536A; --texto-tenue: #646E82; --sobre-oscuro-suave: #B7C1D4; --linea: #DFD8CA;
 }
 body:has(.v3) .w-cabecera { background: color-mix(in srgb, var(--bone) 92%, transparent); }
 body:has(.v3) .w-oscura .w-boton:hover { background: #EDC56E; }
@@ -152,7 +152,7 @@ html:not(.anim) [data-sale] { display: none; }
 .v3-trabajos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
 .v3-trabajo { display: flex; flex-direction: column; background: #FFFDF8; border: 1px solid var(--linea); border-radius: 20px; overflow: hidden; color: var(--ink) !important; text-decoration: none;
   transition: transform .35s var(--suave), border-color .35s var(--suave), box-shadow .35s var(--suave); }
-.v3-trabajo:hover, .v3-trabajo:focus-visible { transform: translateY(-4px); border-color: var(--iris); box-shadow: 0 18px 40px rgba(20, 38, 31, .12); }
+.v3-trabajo:hover, .v3-trabajo:focus-visible { transform: translateY(-4px); border-color: var(--iris); box-shadow: 0 18px 40px rgba(16, 26, 44, .14); }
 .v3-trabajo__barra { display: flex; align-items: center; gap: .4rem; padding: .6rem .9rem; border-bottom: 1px solid var(--linea); }
 .v3-trabajo__barra i { width: .55rem; height: .55rem; border-radius: 999px; background: var(--linea); }
 .v3-trabajo__barra span { margin-left: .5rem; font-family: var(--mono); font-size: .6875rem; color: var(--texto-tenue); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -182,3 +182,12 @@ html:not(.anim) [data-sale] { display: none; }
   .v3-pulso i::after { animation: none; }
   .v3-trabajo, .v3-trabajo__vista img { transition: none !important; }
 }
+
+/* Featured work spans the row; a card without a link does not lift. */
+.v3-trabajo--grande { grid-column: 1 / -1; }
+.v3-trabajo--grande .v3-trabajo__vista { aspect-ratio: 16 / 7; }
+div.v3-trabajo { cursor: default; }
+div.v3-trabajo .v3-trabajo__ver { color: var(--texto-tenue); font-weight: 500; }
+
+/* The two-line headline is longer than the old one: smaller, so the button and the demo stay on the first screen. */
+.v3 .w-h1 { font-size: clamp(2.25rem, 4.4vw, 4rem); line-height: 1.04; }

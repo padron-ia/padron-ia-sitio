@@ -5,7 +5,7 @@
 import PruebaWeb from "../../../layouts/PruebaWeb.astro";
 
 const WA = "https://wa.me/34664401328?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20mi%20caso";
-const LIA = "Te contesto yo, Jesús, por WhatsApp. Si encaja, te propongo una llamada. Sin compromiso.";
+const LIA = "Te respondemos por WhatsApp en el día. Si encaja, hablamos 30 minutos. Sin compromiso.";
 const temas: { t: string; qs: [string, string][] }[] = [
   { t: "Antes de empezar", qs: [
     ["¿Tengo que saber de tecnología?", "No. Te lo dejamos montado y te enseñamos con tu trabajo de verdad, no con un curso."],
@@ -46,7 +46,7 @@ const temas: { t: string; qs: [string, string][] }[] = [
     <div class="w-wrap w-pila" style="max-width:62rem;margin-left:auto;margin-right:auto">
       <p class="w-rotulo" data-aparece>Preguntas</p>
       <h1 class="w-h1" data-aparece data-retardo="1">Antes de que <span class="w-acento">lo preguntes.</span></h1>
-      <p class="w-sub" data-aparece data-retardo="2">Y si tu pregunta no está, escríbemela: te contesto yo.</p>
+      <p class="w-sub" data-aparece data-retardo="2">Y si tu pregunta no está, escríbenosla por WhatsApp: te respondemos en el día.</p>
       <div class="w-accion" data-aparece data-retardo="3">
         <a class="w-boton" href={WA} data-hero-boton>Pregúntanos lo tuyo</a>
         <p class="w-nota">{LIA}</p>
